@@ -56,6 +56,8 @@ export class ProfileService {
         name: 'Nor Dayana Athira Binti Mohamad Toel',
         email: 'dayanaathira@gmail.com',
         phoneNo: '+601111245884',
+        github: 'https://github.com/dayanaathira',
+        linkedin: 'https://www.linkedin.com/in/dayanaathira/',
         location: 'Cyberjaya, Malaysia',
         stack: [
           {

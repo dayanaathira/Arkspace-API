@@ -16,7 +16,7 @@ export class ProfileDto {
   github!: string;
 
   @Expose()
-  linkedIn!: string;  
+  linkedin!: string;  
 
   @Expose()
   phoneNo!: string;
