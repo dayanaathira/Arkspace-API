@@ -94,8 +94,8 @@ export default defineConfig({
   metadataProvider: TsMorphMetadataProvider, // use ts-morph to read entities Ts files to detect all types
   metadataCache: { enabled: false }, // disable cache to always pick up entity changes
   schema: process.env.DB_SCHEMA, // Override default postgres schema
-  logger: logger.log.bind(logger), // The logger function for logging db queries, disable in prod!
-  debug: true,
+  // logger: logger.log.bind(logger), // The logger function for logging db queries, disable in prod!
+  // debug: true,
   pool: {
     min: 2, // Minimum connections in the pool
     max: 10, // Maximum connections in the pool
