@@ -6,6 +6,9 @@ import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { Logger, ValidationPipe, VersioningType } from '@nestjs/common';
 import { WinstonLoggerService } from './logger/winston-logger.service';
+import { MikroORM, RequestContext } from '@mikro-orm/core';
+import { DbMigrationService } from './common/database/db-migration/db-migration.service';
+import { NextFunction } from 'express';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -62,13 +65,25 @@ async function bootstrap() {
   );
   app.use(morganMiddleware);
 
+  const orm = app.get(MikroORM);
+  app.use(function (req: Request, res: Response, next: NextFunction) {
+    RequestContext.create(orm.em, next);
+  });
+
+  const dbMigrationService = app.get(DbMigrationService);
+
   // Checking application
   try {
+    await dbMigrationService.runMigrations();
+
     await app.listen(port, () => {
       Logger.log(`Server is listening on port: ${port}`);
     });
   } catch (error) {
-    Logger.error(`Error starting application:`, error && error.message);
+    Logger.error(
+      `Error starting application:`,
+      error instanceof Error ? error.message : error,
+    );
     process.exit(1);
   }
 }

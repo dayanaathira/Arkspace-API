@@ -13,26 +13,26 @@ export class ProfileDto {
   email!: string;
 
   @Expose()
-  github!: string;
+  github?: string;
 
   @Expose()
-  linkedin!: string;  
+  linkedin?: string;
 
   @Expose()
-  phoneNo!: string;
+  phoneNo?: string;
 
   @Expose()
-  location!: string;
+  location?: string;
 
   @Expose()
   @Type(() => StackDto)
   stack?: StackDto[];
 
   @Expose()
-  role!: string;
+  role?: string;
 
   @Expose()
-  experience!: string;
+  yearsOfExperience?: string;
 
   @Expose()
   @Type(() => StatusDto)

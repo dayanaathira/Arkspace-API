@@ -20,6 +20,13 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
+    "@mikro-orm/core": "^7.0.9",
+    "@mikro-orm/decorators": "^7.0.9",
+    "@mikro-orm/migrations": "^7.0.9",
+    "@mikro-orm/nestjs": "^7.0.1",
+    "@mikro-orm/postgresql": "^7.0.9",
+    "@mikro-orm/reflection": "^7.0.9",
+    "@mikro-orm/seeder": "^7.0.9",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.3",
     "@nestjs/core": "^11.0.1",
@@ -30,6 +37,7 @@
     "morgan": "^1.10.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
+    "sql-formatter": "^15.7.3",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^5.0.0"
   },

@@ -1,6 +1,6 @@
 import { Expose, Type } from 'class-transformer';
 import { DetailsDto } from './details.dto';
-import { StackDto } from '../../../modules/profile/dto/stack.dto';
+import { StackDto } from '../../profile/dto/stack.dto';
 
 export class DefaultExperiencesDto {
   @Expose()
@@ -13,7 +13,7 @@ export class DefaultExperiencesDto {
   role!: string;
 
   @Expose()
-  location!: string;
+  location?: string;
 
   @Expose()
   duration!: string;
