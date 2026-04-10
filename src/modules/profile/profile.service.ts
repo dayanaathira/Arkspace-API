@@ -1,36 +1,24 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { ErrorHandlerService } from '../../common/services/error-handler.service';
-import { ProfileDto } from './dto/profile.dto';
+import { DefaultProfileDto, ProfileDto } from './dto/profile.dto';
 import { plainToInstance } from 'class-transformer';
-import { link } from 'fs';
 import { EducationDto } from './dto/education.dto';
+import { EntityManager, wrap } from '@mikro-orm/postgresql';
+import { Profile } from './entities/profile.entity';
+import { Education } from './entities/education.entity';
 
 @Injectable()
 export class ProfileService {
-  constructor(private readonly errorHandler: ErrorHandlerService) {}
+  constructor(
+    private readonly em: EntityManager,
+    private readonly errorHandler: ErrorHandlerService,
+  ) {}
 
-  async profileLists(): Promise<ProfileDto[]> {
+  async profileLists(): Promise<DefaultProfileDto[]> {
     try {
-      const profile = [
-        {
-          userId: 'uu-id-123-dasd343534-sfsda-dsad',
-          name: 'Nor Dayana Athira Binti Mohamad Toel',
-          email: 'dayanaathira@gmail.com',
-          phoneNo: '+601111245884',
-          github: 'https://github.com/dayanaathira',
-          linkedin: 'https://www.linkedin.com/in/dayanaathira/',
-          location: 'Cyberjaya, Malaysia',
-          stack: 'Node.js, NestJS, TypeScript',
-          role: 'Backend Software Developer',
-          experience: '3+ years',
-          status: {
-            id: 2,
-            name: 'Open To Work',
-          },
-        },
-      ];
+      const profile = await this.em.find(Profile, {});
 
-      return plainToInstance(ProfileDto, profile, {
+      return plainToInstance(DefaultProfileDto, profile, {
         excludeExtraneousValues: true,
       });
     } catch (error) {
@@ -44,44 +32,36 @@ export class ProfileService {
 
   async profileDetails(userId: string): Promise<ProfileDto> {
     try {
-      if (userId !== 'uu-id-123-dasd343534-sfsda-dsad') {
+      if (!userId) {
         throw this.errorHandler.throwCustomError(
-          'User not found',
-          HttpStatus.NOT_FOUND,
+          'Mising userId',
+          HttpStatus.BAD_REQUEST,
         );
       }
 
-      const profile = {
-        userId: 'uu-id-123-dasd343534-sfsda-dsad',
-        name: 'Nor Dayana Athira Binti Mohamad Toel',
-        email: 'dayanaathira@gmail.com',
-        phoneNo: '+601111245884',
-        github: 'https://github.com/dayanaathira',
-        linkedin: 'https://www.linkedin.com/in/dayanaathira/',
-        location: 'Cyberjaya, Malaysia',
-        stack: [
-          {
-            id: 1,
-            name: 'Node.js',
-          },
-          {
-            id: 2,
-            name: 'NestJS',
-          },
-          {
-            id: 3,
-            name: 'TypeScript',
-          },
-        ],
-        role: 'Backend Software Developer',
-        experience: '3+ years',
-        status: {
-          id: 2,
-          name: 'Open To Work',
+      const profile = await this.em.findOne(
+        Profile,
+        { userId },
+        {
+          populate: ['profileStacks', 'status', 'profileStacks.stack'],
         },
+      );
+
+      if (!profile)
+        throw this.errorHandler.throwCustomError(
+          'Profile not found',
+          HttpStatus.NOT_FOUND,
+        );
+
+      const profileObj = wrap(profile).toObject();
+      const mapped = {
+        ...profileObj,
+        profileStacks: Array.isArray(profileObj.profileStacks)
+          ? profileObj.profileStacks.map((ps: any) => ps.stack)
+          : [],
       };
 
-      return plainToInstance(ProfileDto, profile, {
+      return plainToInstance(ProfileDto, mapped, {
         excludeExtraneousValues: true,
       });
     } catch (error) {
@@ -95,33 +75,24 @@ export class ProfileService {
 
   async educations(userId: string): Promise<EducationDto[]> {
     try {
-      if (userId !== 'uu-id-123-dasd343534-sfsda-dsad') {
+      if (!userId) {
         throw this.errorHandler.throwCustomError(
-          'User not found',
-          HttpStatus.NOT_FOUND,
+          'Missing userId',
+          HttpStatus.BAD_REQUEST,
         );
       }
 
-      const educations = [
-        {
-          id: 1,
-          name: 'Universiti Teknologi MARA (UiTM) - Tapah',
-          degree: 'Bachelor of Computer Science (Hons)',
-          fieldOfStudy: 'Computer Science',
-          startDate: '2020',
-          endDate: '2022',
-        },
-        {
-          id: 2,
-          name: 'Universiti Teknologi MARA (UiTM) - Segamat',
-          degree: 'Diploma in Computer Science',
-          fieldOfStudy: 'Computer Science',
-          startDate: '2017',
-          endDate: '2020',
-        },
-      ];
+      const profile = await this.em.findOne(Profile, { userId });
 
-      return plainToInstance(EducationDto, educations, {
+      if (!profile)
+        throw this.errorHandler.throwCustomError(
+          'Profile not found',
+          HttpStatus.NOT_FOUND,
+        );
+
+      const userEducation = await this.em.find(Education, { profile: profile.id });
+
+      return plainToInstance(EducationDto, userEducation, {
         excludeExtraneousValues: true,
       });
     } catch (error) {

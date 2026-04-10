@@ -1,6 +1,6 @@
 import { Expose, Type } from "class-transformer";
 import { StatusDto } from "../../../modules/profile/dto/status.dto";
-import { StackDto } from "src/modules/profile/dto/stack.dto";
+import { StackDto } from "../../../modules/profile/dto/stack.dto";
 
 export class ProjectsDto {
     @Expose()
@@ -14,13 +14,13 @@ export class ProjectsDto {
 
     @Expose()
     @Type(() => StackDto)
-    stack?: StackDto[];
+    projectStacks?: StackDto[];
 
     @Expose()
-    description!: string;
+    description?: string;
 
     @Expose()
-    impact!: string;
+    impact?: string;
 
     @Expose()
     @Type(() => StatusDto)

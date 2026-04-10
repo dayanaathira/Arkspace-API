@@ -1,21 +1,21 @@
-import { Expose } from "class-transformer";
+import { Expose } from 'class-transformer';
 
 export class EducationDto {
-    @Expose()
-    id!: number;
+  @Expose()
+  id!: number;
 
-    @Expose()
-    name!: string;
+  @Expose()
+  name!: string;
 
-    @Expose()
-    degree!: string;
+  @Expose()
+  degree!: string;
 
-    @Expose()
-    fieldOfStudy!: string;
+  @Expose()
+  fieldOfStudy!: string;
 
-    @Expose()
-    startDate!: number;
+  @Expose()
+  startDate!: number;
 
-    @Expose()
-    endDate!: number;
+  @Expose()
+  endDate!: number;
 }

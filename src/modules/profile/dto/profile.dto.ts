@@ -2,7 +2,7 @@ import { Expose, Type } from 'class-transformer';
 import { StatusDto } from './status.dto';
 import { StackDto } from './stack.dto';
 
-export class ProfileDto {
+export class DefaultProfileDto {
   @Expose()
   userId!: string;
 
@@ -13,26 +13,28 @@ export class ProfileDto {
   email!: string;
 
   @Expose()
-  github!: string;
+  github?: string;
 
   @Expose()
-  linkedin!: string;  
+  linkedin?: string;
 
   @Expose()
-  phoneNo!: string;
+  phoneNo?: string;
 
   @Expose()
-  location!: string;
+  location?: string;
+}
 
+export class ProfileDto extends DefaultProfileDto {
   @Expose()
   @Type(() => StackDto)
-  stack?: StackDto[];
+  profileStacks?: StackDto[];
 
   @Expose()
-  role!: string;
+  role?: string;
 
   @Expose()
-  experience!: string;
+  yearsOfExperience?: string;
 
   @Expose()
   @Type(() => StatusDto)
