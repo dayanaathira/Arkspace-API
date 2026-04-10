@@ -29,5 +29,5 @@ export class ExperiencesDto extends DefaultExperiencesDto {
 
   @Expose()
   @Type(() => StackDto)
-  stack?: StackDto[];
+  experienceStack?: StackDto[];
 }

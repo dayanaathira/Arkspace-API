@@ -1,10 +1,13 @@
 import {
   BeforeUpdate,
   Entity,
+  ManyToOne,
   PrimaryKey,
   Property,
 } from '@mikro-orm/decorators/legacy';
 import { nowKL } from '../../../common/util/date.util';
+import { Experience } from './experience.entity';
+import { Cascade } from '@mikro-orm/core';
 
 @Entity()
 export class Details {
@@ -17,8 +20,12 @@ export class Details {
   @Property({ type: 'text' })
   description!: string;
 
-  @Property()
-  experience!: number;
+  @ManyToOne(() => Experience, {
+    fieldName: 'experience_id',
+    nullable: true,
+    cascade: [Cascade.PERSIST],
+  })
+  experience!: Experience;
 
   @Property({
     columnType: 'timestamp',

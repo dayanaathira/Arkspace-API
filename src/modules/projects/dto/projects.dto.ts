@@ -14,7 +14,7 @@ export class ProjectsDto {
 
     @Expose()
     @Type(() => StackDto)
-    stack?: StackDto[];
+    projectStacks?: StackDto[];
 
     @Expose()
     description?: string;

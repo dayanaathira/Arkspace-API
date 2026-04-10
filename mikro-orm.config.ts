@@ -25,7 +25,9 @@ class CustomMigrationGenerator extends TSMigrationGenerator {
     'projects',
     'details',
     'experience',
-    'profile_stack'
+    'profile_stack',
+    'project_stack',
+    'experience_stack'
   ];
 
   /**

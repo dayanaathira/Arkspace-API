@@ -2,20 +2,27 @@ import {
   BeforeUpdate,
   Entity,
   ManyToOne,
+  OneToMany,
   PrimaryKey,
   Property,
 } from '@mikro-orm/decorators/legacy';
 import { nowKL } from '../../../common/util/date.util';
 import { Status } from '../../profile/entities/status.entity';
-import { Cascade } from '@mikro-orm/core';
+import { Cascade, Collection } from '@mikro-orm/core';
+import { Profile } from '../../profile/entities/profile.entity';
+import { ProjectStack } from './project-stack.entity';
 
 @Entity()
 export class Projects {
   @PrimaryKey()
   id!: number;
 
-  @Property()
-  userId!: string;
+  @ManyToOne(() => Profile, {
+    fieldName: 'profile_id',
+    nullable: true,
+    cascade: [Cascade.PERSIST],
+  })
+  profile!: Profile;
 
   @Property({ type: 'text' })
   name!: string;
@@ -57,4 +64,7 @@ export class Projects {
 
   @Property({ nullable: true })
   createdBy?: string;
+
+  @OneToMany(() => ProjectStack, (stack) => stack.project)
+  projectStacks = new Collection<ProjectStack>(this);
 }
