@@ -4,6 +4,9 @@ import { StackDto } from './stack.dto';
 
 export class DefaultProfileDto {
   @Expose()
+  id!: number;
+
+  @Expose()
   userId!: string;
 
   @Expose()

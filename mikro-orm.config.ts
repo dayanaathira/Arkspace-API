@@ -27,7 +27,9 @@ class CustomMigrationGenerator extends TSMigrationGenerator {
     'experience',
     'profile_stack',
     'project_stack',
-    'experience_stack'
+    'experience_stack',
+    'hobby',
+    'hobby_category'
   ];
 
   /**

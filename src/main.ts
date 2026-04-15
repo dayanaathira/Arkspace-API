@@ -9,6 +9,7 @@ import { WinstonLoggerService } from './logger/winston-logger.service';
 import { MikroORM, RequestContext } from '@mikro-orm/core';
 import { DbMigrationService } from './common/database/db-migration/db-migration.service';
 import { NextFunction } from 'express';
+import { DbSeederService } from './common/database/seeders/db-seeder.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -72,9 +73,13 @@ async function bootstrap() {
 
   const dbMigrationService = app.get(DbMigrationService);
 
+  const dbSeederService = app.get(DbSeederService);
+
   // Checking application
   try {
     await dbMigrationService.runMigrations();
+
+    await dbSeederService.runSeeder();
 
     await app.listen(port, () => {
       Logger.log(`Server is listening on port: ${port}`);
