@@ -29,7 +29,8 @@ class CustomMigrationGenerator extends TSMigrationGenerator {
     'project_stack',
     'experience_stack',
     'hobby',
-    'hobby_category'
+    'hobby_category',
+    'profiency'
   ];
 
   /**

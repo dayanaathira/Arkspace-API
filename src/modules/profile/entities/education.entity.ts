@@ -20,7 +20,7 @@ export class Education {
     cascade: [Cascade.PERSIST],
   })
   profile!: Profile;
-  
+
   @Property({ type: 'text' })
   name!: string;
 
@@ -29,6 +29,9 @@ export class Education {
 
   @Property({ type: 'text', nullable: true })
   fieldOfStudy?: string;
+
+  @Property({ type: 'float', nullable: true })
+  cgpa?: number;
 
   @Property()
   startDate!: number;
