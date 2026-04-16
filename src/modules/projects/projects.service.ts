@@ -81,7 +81,11 @@ export class ProjectsService {
           HttpStatus.NOT_FOUND,
         );
 
-      const stacks = await this.em.find(Stack, {});
+      const stacks = await this.em.find(
+        Stack,
+        {},
+        { orderBy: { id: QueryOrder.ASC } },
+      );
 
       return plainToInstance(StackDto, stacks, {
         excludeExtraneousValues: true,

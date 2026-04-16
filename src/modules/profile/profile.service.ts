@@ -3,7 +3,7 @@ import { ErrorHandlerService } from '../../common/services/error-handler.service
 import { DefaultProfileDto, ProfileDto } from './dto/profile.dto';
 import { plainToInstance } from 'class-transformer';
 import { EducationDto } from './dto/education.dto';
-import { EntityManager, wrap } from '@mikro-orm/postgresql';
+import { EntityManager, QueryOrder, wrap } from '@mikro-orm/postgresql';
 import { Profile } from './entities/profile.entity';
 import { Education } from './entities/education.entity';
 
@@ -16,7 +16,11 @@ export class ProfileService {
 
   async profileLists(): Promise<DefaultProfileDto[]> {
     try {
-      const profile = await this.em.find(Profile, {});
+      const profile = await this.em.find(
+        Profile,
+        {},
+        { orderBy: { createdAt: QueryOrder.DESC } },
+      );
 
       return plainToInstance(DefaultProfileDto, profile, {
         excludeExtraneousValues: true,
@@ -90,7 +94,9 @@ export class ProfileService {
           HttpStatus.NOT_FOUND,
         );
 
-      const userEducation = await this.em.find(Education, { profile: profile.id });
+      const userEducation = await this.em.find(Education, {
+        profile: profile.id,
+      });
 
       return plainToInstance(EducationDto, userEducation, {
         excludeExtraneousValues: true,
