@@ -3,6 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { EntityManager, MikroORM } from '@mikro-orm/postgresql';
 import { WinstonLoggerService } from '../../../logger/winston-logger.service';
 import { ProfiencySeeder } from './seeds/profiency.seeder';
+import { HobbyCategorySeeder } from './seeds/hobby-category.seeder';
 
 @Injectable()
 export class DbSeederService extends Seeder {
@@ -22,9 +23,7 @@ export class DbSeederService extends Seeder {
    * @returns A Promise that resolves when the seeding process is complete.
    */
   async run(entityManager: EntityManager): Promise<void> {
-    return this.call(entityManager, [
-     HobbyCategorySeeder
-    ]);
+    return this.call(entityManager, [HobbyCategorySeeder, ProfiencySeeder]);
   }
 
   /**
